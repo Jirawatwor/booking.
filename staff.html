@@ -1707,18 +1707,25 @@
 
         // แยกสิทธิ์: Admin เห็นทั้งหมด, Officer เห็นเฉพาะรายการของตัวเอง
         const myUser = String(session?.username || "").trim().toLowerCase();
-        const myName = String(session?.fullname || "").trim();
+        const myName = String(session?.fullname || "").trim().toLowerCase();
         const allList = isAdmin
           ? rawList
           : rawList.filter((b) => {
               const ownerUser = String(
-                b?.createdBy || b?.ownerUsername || b?.["ผู้ทำรายการ"] || ""
+                b?.createdBy || b?.ownerUsername || b?.["ผู้ทำรายการ"] || b?.["รหัสผู้จอง"] || ""
+              ).trim().toLowerCase();
+              const ownerName = String(
+                b?.createdByName || b?.["ชื่อผู้ทำรายการ"] || ""
               ).trim().toLowerCase();
               const bookerName = String(
                 b?.bookerName || b?.["ชื่อผู้จอง"] || ""
-              ).trim();
+              ).trim().toLowerCase();
 
-              return (ownerUser && ownerUser === myUser) || (myName && bookerName === myName);
+              return (
+                (ownerUser && ownerUser === myUser) ||
+                (myName && ownerName === myName) ||
+                (myName && bookerName === myName)
+              );
             });
 
         let returnedCount = 0;
