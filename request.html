@@ -720,8 +720,16 @@
 
       function getLoginSession() {
         try {
-          const raw = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-          return raw && raw.username ? raw : null;
+          const rawLocal = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+          if (rawLocal && rawLocal.username) {
+            if (rawLocal.expiresAt && Date.now() > Number(rawLocal.expiresAt)) {
+              localStorage.removeItem(SESSION_KEY);
+              return null;
+            }
+            return rawLocal;
+          }
+          const rawSession = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+          return rawSession && rawSession.username ? rawSession : null;
         } catch {
           return null;
         }
