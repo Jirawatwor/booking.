@@ -407,25 +407,6 @@
       gap: 0.55rem;
     }
 
-    .success-modal-actions .btn-success-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      border: 1px solid #16A34A;
-      background: #FFFFFF;
-      color: #15803D;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .success-modal-actions .btn-success-link:hover {
-      background: #DCFCE7;
-    }
-
     .success-modal-actions .btn-success-close {
       min-width: 105px;
       padding: 0.6rem 1.1rem;
@@ -485,7 +466,7 @@
       }
       input[type="date"], input[type="time"] { padding-inline: 0.65rem; -webkit-appearance: none; appearance: none; background-color: #FFFFFF; }
       .req-officer-note, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
-      .conflict-modal-actions button, .success-modal-actions .btn-success-link, .success-modal-actions .btn-success-close { width: 100%; min-height: 44px; }
+      .conflict-modal-actions button, .success-modal-actions .btn-success-close { width: 100%; min-height: 44px; }
     }
 
     @media print {
@@ -671,10 +652,9 @@
   <div id="success-modal-backdrop" class="conflict-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
     <div class="conflict-modal success-modal">
       <h3 id="success-modal-title">จองรถสำเร็จ — บันทึกข้อมูลเรียบร้อย</h3>
-      <p class="conflict-modal-sub">ระบบบันทึกการจองลง Google Sheet เรียบร้อยแล้ว สามารถดูรายละเอียดหรือไปกรอกเลขไมล์ต่อได้ทันที</p>
+      <p class="conflict-modal-sub">ระบบบันทึกการจองลง Google Sheet เรียบร้อยแล้ว สามารถตรวจสอบรายละเอียดได้จากรหัสอ้างอิง</p>
       <div id="success-detail-box" class="success-detail-box"></div>
       <div class="success-modal-actions">
-        <a id="success-track-link" href="track.html" class="btn-success-link">ไปหน้ากรอกเลขไมล์</a>
         <button type="button" id="btn-close-success-modal" class="btn-success-close">ตกลง</button>
       </div>
     </div>
@@ -802,7 +782,6 @@
 
       const successBackdrop = document.getElementById("success-modal-backdrop");
       const successDetailBox = document.getElementById("success-detail-box");
-      const successTrackLink = document.getElementById("success-track-link");
       const btnCloseSuccess = document.getElementById("btn-close-success-modal");
 
       function escapeHtml(v) {
@@ -907,9 +886,6 @@
           <div><strong>วันที่:</strong> ${escapeHtml(entry.bookingDate)}</div>
           <div><strong>ช่วงเวลา:</strong> ${escapeHtml(entry.startTime)} – ${escapeHtml(entry.endTime)} น.</div>
         `;
-        if (successTrackLink) {
-          successTrackLink.href = `track.html?id=${encodeURIComponent(entry.id)}`;
-        }
         successBackdrop.hidden = false;
       }
 
@@ -1265,6 +1241,5 @@
     })();
   </script>
   <script src="js/main.js" defer></script>
-  <script src="js/christmas-theme.js?v=2027" defer></script>
 </body>
 </html>
